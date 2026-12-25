@@ -11,38 +11,30 @@
  */
 class Solution {
 public:
-    void insert_node(TreeNode* root,TreeNode* new_node,bool& inserted){
+    void insert_node(TreeNode* root,int val){
 
-        if(root == nullptr || inserted == true) return;
+        if(root == nullptr) return;
 
-        if(new_node->val < root->val){
+        if(val < root->val){
             if(root->left == nullptr){
-                root->left = new_node;
-                inserted = true;
+                root->left = new TreeNode(val);
                 return;
             }
-            else insert_node(root->left,new_node,inserted);
+            else insert_node(root->left,val);
         }
         else{
             if(root->right == nullptr){
-                root->right = new_node;
-                inserted = true;
+                root->right = new TreeNode(val);
                 return;
             }
-            else insert_node(root->right,new_node,inserted);
+            else insert_node(root->right,val);
         }
     }
     TreeNode* insertIntoBST(TreeNode* root, int val) {
         
-        if(root == nullptr){
-            TreeNode* new_node = new TreeNode(val);
-            return new_node;
-        }
-        
-        bool inserted = false;
-        TreeNode* new_node = new TreeNode(val);
+        if(root == nullptr) return new TreeNode(val);
 
-        insert_node(root,new_node,inserted);
+        insert_node(root,val);
 
         return root;
     }
