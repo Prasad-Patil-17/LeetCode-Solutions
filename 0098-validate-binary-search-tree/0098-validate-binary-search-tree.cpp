@@ -11,27 +11,27 @@
  */
 class Solution {
 public:
-    void inorder_trav(TreeNode* root,vector<int>& result){
+    TreeNode* prev_node = nullptr;
+    bool flag = true;
+    
+    void inorder_trav(TreeNode* root){
+
         if(root == nullptr) return;
 
-        inorder_trav(root->left,result);
-        result.push_back(root->val);
-        inorder_trav(root->right,result);
+        inorder_trav(root->left);
+        if(prev_node != nullptr && root->val <= prev_node->val){
+            flag = false;
+            return;
+        }
+        prev_node = root;
+        inorder_trav(root->right);
     }
-
     bool isValidBST(TreeNode* root) {
         
-        vector<int> result;
+        //1. perfrom inorder trav
+        inorder_trav(root);
 
-        //1. perform inorder traversal
-        inorder_trav(root,result);
-
-        //2. traverse the result array
-        for(int i=1;i<result.size();i++){
-            if(result[i] <= result[i-1]) return false;
-        }
-
-        return true;
-
+        //2. return the result stored in the flag
+        return flag;
     }
 };
